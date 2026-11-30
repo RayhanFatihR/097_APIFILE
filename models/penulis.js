@@ -21,5 +21,5 @@ module.exports = (sequelize, DataTypes) => {
         tableName: "penulis",
         timestamps: true
     });
-    return Komik;
+    return Penulis;
 };

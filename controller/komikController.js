@@ -1,4 +1,4 @@
-const db_require('../models');
+const db = require('../models');
 
 const komik = db.Komik;
 const penulis = db.Penulis;

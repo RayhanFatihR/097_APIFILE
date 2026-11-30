@@ -5,32 +5,28 @@ const penulis = db.Penulis;
 const genre = db.Genre;
 
 async function getAll(req, res) {
-    try {
-        const komik = await komik.findAll({
-            include: [
-                {
-                    model: penulis,
-                    as: "penulis",
-                    attributes: ["id", "nama", "email"]
-                },
-                {
-                    model: genre,
-                    as: "genres",
-                    through: { 
-                        attributes: [] 
-                }
-            }
-        ]
-    }};
+  try {
+    const komik = await Komik.findAll({
+      include: [
+        {
+          model: Author,
+          as: "author_detail",
+          attributes: ["id", "name", "email"],
+        },
+        {
+          model: Genre,
+          as: "genre",
+          through: { attributes: [] },
+        },
+      ],
+    });
 
     return res.status(200).json(komik);
-
-    } cacth (error) {
-        return res.status(500).json({
-            message: error.message
-        });
-    }
+  } catch (error) {
+    return res.status(500).json({ message: error.message });
+  }
 }
+
 
 async function create(req, res) {
     try {
@@ -86,7 +82,44 @@ async function create(req, res) {
                     }
                 }
             ]
-        })
+        });
+
+        return res.status(201).json({
+            message: "Komik berhasil ditambahkan",
+            data: result
+        });
+
+    } catch (error) {
+        return res.status(500).json ({
+            message: error.message
+        });
     }
 }
 
+async function update(req, res) {
+    try {
+        const { id } = req.params;
+
+        const {
+            judul,
+            sinopsis,
+            tahun_terbit,
+            penulis_id,
+            genre_ids
+        } = req.body;
+
+        const komik = await Komik.findByPk(id);
+
+        if (!komik) {
+            return res.status(404).json({
+                message: "Komik tidak ditemukan."
+            });
+        }
+
+        await komik.update({ judul, sinopsis, tahun_terbit, penulis_id }); 
+        
+        if (genre_ids) { 
+            constgenres = await Genre.findAll({ 
+                where: { id: genre_ids } 
+            });
+    }

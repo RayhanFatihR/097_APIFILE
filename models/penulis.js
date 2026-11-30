@@ -18,7 +18,8 @@ module.exports = (sequelize, DataTypes) => {
             allowNull: false
         }
     }, {
-        
-    }
+        tableName: "penulis",
+        timestamps: true
+    });
     return Komik;
 };

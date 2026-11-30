@@ -119,7 +119,7 @@ async function update(req, res) {
         await komik.update({ judul, sinopsis, tahun_terbit, penulis_id }); 
         
         if (genre_ids) { 
-            constgenres = await Genre.findAll({ 
+            const genres = await Genre.findAll({ 
                 where: { id: genre_ids } 
             });
     }

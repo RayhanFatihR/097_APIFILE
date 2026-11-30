@@ -122,4 +122,23 @@ async function update(req, res) {
             const genres = await Genre.findAll({ 
                 where: { id: genre_ids } 
             });
+
+            await komik.setGenre(genres);
+        }
+
+        const result = await Komik.findByPk(id, { 
+            include: [ 
+                {
+                    model: Penulis, 
+                    as: "penulis"
+                }, 
+
+                { model: Genre, 
+                    as: "genre", 
+                    through: { 
+                        attributes: [] 
+                    } 
+                }
+            ] 
+        });
     }
